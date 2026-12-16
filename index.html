@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hyderabad Cafe Finder</title>
+  <!-- Leaflet: the map library. CSS draws tiles/controls, JS gives us the L object. -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Hyderabad cafes</h1>
+    <div class="controls">
+      <input id="search" type="search" placeholder="Search by name" aria-label="Search cafes by name">
+      <select id="area" aria-label="Filter by area"><option value="">All areas</option></select>
+      <select id="speciality" aria-label="Filter by speciality"><option value="">Any speciality</option></select>
+      <button id="nearme" type="button">Near me</button>
+    </div>
+    <p id="status" role="status">Loading cafes…</p>
+  </header>
+
+  <main>
+    <div id="map" aria-label="Map of cafes in Hyderabad"></div>
+    <aside id="details" aria-live="polite">
+      <p class="empty">Select a pin on the map to see the cafe's details.</p>
+    </aside>
+  </main>
+
+  <footer>Map data © OpenStreetMap contributors.</footer>
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+/* Fonts are hosted in the fonts/ folder, so visitors never contact Google */
+@font-face {
+  font-family: "Fraunces"; font-weight: 600; font-style: normal; font-display: swap;
+  src: url("fonts/fraunces-latin-600-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Fraunces"; font-weight: 800; font-style: normal; font-display: swap;
+  src: url("fonts/fraunces-latin-800-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "DM Sans"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("fonts/dm-sans-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: "DM Sans"; font-weight: 600; font-style: normal; font-display: swap;
+  src: url("fonts/dm-sans-latin-600-normal.woff2") format("woff2");
+}
+
+/* Design tokens: change these and the whole site re-themes */
+:root {
+  --espresso: #2a1b14;   /* header, text */
+  --mocha: #5a3a29;      /* secondary text, borders on dark */
+  --latte: #e8d9c4;      /* chips, dividers */
+  --foam: #f8f1e7;      /* page and panel background */
+  --caramel: #c47a2c;    /* pins, focus ring */
+  --line: #d9c7ad;
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body {
+  display: flex; flex-direction: column;
+  font-family: "DM Sans", system-ui, sans-serif;
+  background: var(--foam); color: var(--espresso);
+}
+h1, h2, h3 { font-family: "Fraunces", Georgia, serif; }
+
+/* Dark espresso header with the controls inside it */
+header { background: var(--espresso); color: var(--foam); padding: 14px 18px 12px; }
+h1 { margin: 0 0 10px; font-size: 1.8rem; font-weight: 800; letter-spacing: -0.01em; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; }
+input, select, button {
+  font: inherit; padding: 9px 12px; border-radius: 8px;
+  border: 1px solid var(--mocha); background: var(--foam); color: var(--espresso);
+}
+input { flex: 1 1 180px; }
+button { background: var(--caramel); border-color: var(--caramel); color: var(--espresso); font-weight: 600; cursor: pointer; }
+button:hover { filter: brightness(1.08); }
+:focus-visible { outline: 3px solid var(--caramel); outline-offset: 2px; }
+#status { margin: 9px 0 0; font-size: .85rem; color: var(--latte); }
+
+main { flex: 1; display: flex; min-height: 0; }
+/* Warm brown tint over the map tiles so the map matches the theme */
+#map { flex: 1; background: var(--latte); }
+.leaflet-tile-pane { filter: sepia(.45) saturate(.85) brightness(.97); }
+
+#details { width: 350px; overflow-y: auto; padding: 20px; border-left: 1px solid var(--line); background: var(--foam); }
+.empty { color: var(--mocha); }
+#details h2 { margin: 0; font-size: 1.6rem; font-weight: 800; line-height: 1.15; }
+#details h3 { margin: 18px 0 6px; font-size: 1.1rem; }
+.meta { color: var(--mocha); font-size: .9rem; margin: 4px 0 14px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; padding: 0; list-style: none; }
+.chips li { background: var(--latte); border-radius: 99px; padding: 4px 12px; font-size: .85rem; }
+
+.note { font-size: .85rem; color: var(--mocha); }
+a { color: var(--mocha); font-weight: 600; }
+
+footer { padding: 6px 18px; font-size: .8rem; color: var(--latte); background: var(--espresso); }
+
+@media (max-width: 700px) {
+  main { flex-direction: column; }
+  #map { flex: 1 1 55%; }
+  #details { width: 100%; flex: 1 1 45%; border-left: 0; border-top: 1px solid var(--line); }
+}
