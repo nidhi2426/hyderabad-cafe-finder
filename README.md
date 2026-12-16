@@ -33,15 +33,6 @@ The site must be served over `http://localhost`, not opened by double-clicking `
 
 Alternatively, use the "Live Server" extension in VS Code.
 
-## Deploy on GitHub Pages
-
-1. Put all the files, including the `fonts` folder, in the top level of a **public** repository.
-2. Go to **Settings → Pages**.
-3. Choose "Deploy from a branch", select `main` and `/ (root)`, then save.
-4. After a minute or two, your site is live at `https://<your-username>.github.io/<repo-name>/`.
-
-GitHub Pages is free for public repositories.
-
 ## How it works
 
 1. On load, `script.js` asks the [Overpass API](https://overpass-api.de/) for every OpenStreetMap node tagged `amenity=cafe` inside a box around Hyderabad. It tries three Overpass servers in turn, and saves a successful result in the browser for 24 hours.
